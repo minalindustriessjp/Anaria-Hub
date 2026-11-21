@@ -1,0 +1,9 @@
+{
+  "name": "Catalog vs Price Calculator",
+  "description": "Compare catalog and calculator: SKU check, stone codes, carats and net metal weight. Excel report download.",
+  "icon": "📊",
+  "tag": "COMPARE",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5101
+}

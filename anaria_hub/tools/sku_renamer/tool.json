@@ -1,0 +1,9 @@
+{
+  "name": "SKU Image Renamer",
+  "description": "Rename images and videos by category, metal and plating (YG/WG/RG, BR/WR). Preview first, then rename.",
+  "icon": "🏷️",
+  "tag": "IMAGES",
+  "type": "flask",
+  "entry": "sku_renamer_web.py",
+  "port": 5106
+}

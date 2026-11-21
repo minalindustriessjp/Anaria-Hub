@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amol // HUB</title>
+<style>
+:root{--bg:#030705;--panel:#07120d;--line:#12402c;--g:#00ff9c;--g2:#00b36e;--dim:#4c7a66;--red:#ff4d6d;--amb:#ffb020}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--g);font:14px/1.6 "Cascadia Mono",Consolas,"Courier New",monospace;overflow-x:hidden}
+#rain{position:fixed;inset:0;z-index:0;opacity:.22}
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.top b{color:var(--g)}
+h1{margin:26px 0 4px;font-size:clamp(34px,7vw,64px);letter-spacing:.04em;line-height:1;position:relative;display:inline-block;text-shadow:0 0 18px rgba(0,255,156,.55)}
+h1::before,h1::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+h1::before{color:#00e5ff;transform:translate(2px,0);clip-path:inset(0 0 100% 0);animation:gl 5s infinite steps(1)}
+h1::after{color:var(--red);transform:translate(-2px,0);clip-path:inset(0 0 100% 0);animation:gl 5s infinite steps(1) .15s}
+@keyframes gl{0%,92%{clip-path:inset(0 0 100% 0)}93%{clip-path:inset(10% 0 55% 0)}95%{clip-path:inset(60% 0 12% 0)}97%{clip-path:inset(30% 0 40% 0)}100%{clip-path:inset(0 0 100% 0)}}
+#boot{min-height:96px;color:var(--g2);margin:10px 0 18px;white-space:pre-wrap;font-size:13px}
+.cur{display:inline-block;width:8px;height:15px;background:var(--g);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.bar{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:rgba(7,18,13,.85);padding:8px 12px;margin-bottom:22px}
+.bar span{color:var(--dim)}
+.bar input{flex:1;background:none;border:0;outline:0;color:var(--g);font:inherit;caret-color:var(--g)}
+.bar:focus-within{border-color:var(--g);box-shadow:0 0 14px rgba(0,255,156,.25)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.card{position:relative;background:rgba(7,18,13,.92);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;min-height:230px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--g);opacity:0;transition:opacity .2s}
+.card::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.card::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.card:hover{border-color:var(--g);box-shadow:0 0 22px rgba(0,255,156,.18);transform:translateY(-3px)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card.run{border-color:var(--g2)}
+.hd{display:flex;align-items:center;gap:12px}
+.ic{font-size:30px;filter:drop-shadow(0 0 6px rgba(0,255,156,.6))}
+.nm{font-size:16px;font-weight:700;color:#d6ffe9;line-height:1.25}
+.tg{font-size:11px;color:var(--dim);margin-top:2px}
+.led{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
+.led i{width:9px;height:9px;border-radius:50%;background:#2a3d34}
+.run .led{color:var(--g)}
+.run .led i{background:var(--g);box-shadow:0 0 10px var(--g);animation:pl 1.6s infinite}
+.busy .led i{background:var(--amb);box-shadow:0 0 10px var(--amb);animation:pl .6s infinite}
+@keyframes pl{50%{opacity:.35}}
+.ds{color:#8fb9a4;margin:14px 0;flex:1;font-size:13px}
+.ds::before{content:"> ";color:var(--g)}
+.meta{color:var(--dim);font-size:11px;margin-bottom:12px}
+.act{display:flex;gap:8px}
+.b{font:inherit;font-size:13px;background:transparent;color:var(--g);border:1px solid var(--g2);padding:8px 12px;cursor:pointer;text-decoration:none;text-align:center;transition:.15s}
+.b:hover{background:var(--g);color:#031008;box-shadow:0 0 14px rgba(0,255,156,.5)}
+.b.main{flex:1;font-weight:700}
+.b.sm{border-color:var(--line);color:var(--dim)}
+.b.sm:hover{background:var(--line);color:var(--g);box-shadow:none}
+.b.stop:hover{background:var(--red);border-color:var(--red);color:#fff}
+.b:focus-visible,.bar input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.b[hidden]{display:none}
+.add{border-style:dashed;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--dim)}
+.add .plus{font-size:44px;color:var(--g)}
+.empty{color:var(--dim);padding:30px 0}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.box{background:#04100a;border:1px solid var(--g);box-shadow:0 0 40px rgba(0,255,156,.25);width:min(760px,100%);max-height:84vh;display:flex;flex-direction:column;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.mh{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--g)}
+.mh button{background:none;border:0;color:var(--red);font:inherit;cursor:pointer}
+.mb{padding:14px;overflow:auto;white-space:pre-wrap;font-size:12.5px;color:#9fe8c4}
+.mb code{color:var(--amb)}
+.foot{margin-top:34px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:10px}
+@media(prefers-reduced-motion:reduce){#rain{display:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<div class="wrap">
+  <div class="top">
+    <div>root@Amol:~# <b>hub --online</b></div>
+    <div>tools online: <b id="on">0</b>/<b id="all">0</b> &nbsp;|&nbsp; <b id="clock">--:--:--</b></div>
+  </div>
+  <h1 data-t="ANARIA//HUB">AMOL//HUB</h1>
+  <div id="boot"></div>
+  <label class="bar"><span>search@tools:~$</span><input id="q" placeholder="type to filter... ( press / )" autocomplete="off" spellcheck="false"></label>
+  <div class="grid" id="grid"></div>
+  <div class="foot">Tip: press <b>1-9</b> to launch a tool &nbsp;|&nbsp; <b>/</b> to search &nbsp;|&nbsp; <b>Esc</b> to close panels</div>
+</div>
+
+<div class="modal" id="modal"><div class="box">
+  <div class="mh"><span id="mt">log</span><button id="mx">[ close ]</button></div>
+  <div class="mb" id="mbody"></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOOLS=[],BROKEN=[],BUSY=new Set();
+
+/* ---------- matrix rain ---------- */
+(()=>{const c=$('rain'),x=c.getContext('2d');let w,h,cols,d;
+ const ch='01ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿ#$%&<>/{}[]=+*'.split('');
+ function size(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/16);d=Array.from({length:cols},()=>Math.random()*-50)}
+ size();addEventListener('resize',size);
+ setInterval(()=>{x.fillStyle='rgba(3,7,5,.1)';x.fillRect(0,0,w,h);x.fillStyle='#00ff9c';x.font='14px monospace';
+  d.forEach((y,i)=>{x.fillText(ch[Math.random()*ch.length|0],i*16,y*16);d[i]=(y*16>h&&Math.random()>.97)?0:y+1})},55);})();
+
+/* ---------- clock ---------- */
+setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString('en-GB'),1000);
+
+/* ---------- boot sequence (runs once) ---------- */
+async function boot(n){
+ const lines=['[ ok ] initializing secure shell...','[ ok ] loading tool registry (tools/*/tool.json)','[ ok ] '+n+' module(s) detected','[ ok ] ready. select a module to launch'];
+ const el=$('boot');el.innerHTML='<span class="cur"></span>';
+ for(const l of lines){let s='';for(const chr of l){s+=chr;el.innerHTML=el.dataset.done+esc(s)+'<span class="cur"></span>';await new Promise(r=>setTimeout(r,12))}
+  el.dataset.done=(el.dataset.done||'')+esc(l)+'\n';el.innerHTML=el.dataset.done+'<span class="cur"></span>';await new Promise(r=>setTimeout(r,90))}
+}
+$('boot').dataset.done='';
+
+/* ---------- render ---------- */
+function render(){
+ const f=$('q').value.toLowerCase();
+ const list=TOOLS.filter(t=>(t.name+t.description+t.tag).toLowerCase().includes(f));
+ $('on').textContent=TOOLS.filter(t=>t.running).length;$('all').textContent=TOOLS.length;
+ let h=list.map(t=>{const i=TOOLS.indexOf(t),busy=BUSY.has(t.slug);
+  return `<div class="card ${t.running?'run':''} ${busy?'busy':''}">
+   <div class="hd"><div class="ic">${esc(t.icon)}</div><div><div class="nm">${esc(t.name)}</div><div class="tg">#${esc(t.tag.toLowerCase())} &middot; ${esc(t.type)}</div></div>
+    <div class="led"><i></i>${busy?'booting':t.running?'online':'offline'}</div></div>
+   <div class="ds">${esc(t.description||'no description')}</div>
+   <div class="meta">port ${t.port} &middot; tools/${esc(t.slug)}/ ${i<9?'&middot; key ['+(i+1)+']':''}</div>
+   <div class="act">
+    <a class="b main" href="/launch/${esc(t.slug)}">&gt; ${t.running?'OPEN':'LAUNCH'}</a>
+    <button class="b sm" data-log="${esc(t.slug)}">logs</button>
+    <button class="b sm stop" data-stop="${esc(t.slug)}" ${t.managed?'':'hidden'}>stop</button>
+   </div></div>`}).join('');
+ if(!f)h+=BROKEN.map(b=>`<div class="card" style="border-color:var(--red)"><div class="hd"><div class="ic">⚠</div><div><div class="nm" style="color:var(--red)">${esc(b.folder)}</div><div class="tg">failed to load</div></div></div><div class="ds" style="color:var(--red)">${esc(b.error)}</div><div class="meta">fix tools/${esc(b.folder)}/tool.json and refresh</div></div>`).join('');
+ if(!f)h+=`<div class="card add" id="addcard"><div class="plus">+</div><div>add new tool</div><div class="meta">click for instructions</div></div>`;
+ else if(!list.length)h=`<div class="empty">no module matches "${esc(f)}"</div>`;
+ $('grid').innerHTML=h;
+}
+
+async function load(){
+ try{const r=await fetch('/api/tools',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();TOOLS=Array.isArray(j)?j:(j.tools||[]);BROKEN=Array.isArray(j)?[]:(j.broken||[]);render()}
+ catch(e){$('grid').innerHTML='<div class="empty" style="color:var(--red)">ERROR: /api/tools load nahi hua ('+esc(e.message)+'). Terminal me dashboard.py ka error dekho.</div>'}
+}
+
+/* ---------- actions ---------- */
+$('grid').addEventListener('click',async e=>{
+ const lg=e.target.closest('[data-log]'),st=e.target.closest('[data-stop]'),ad=e.target.closest('#addcard');
+ if(lg)showLog(lg.dataset.log);
+ if(st){BUSY.add(st.dataset.stop);render();await fetch('/api/stop/'+st.dataset.stop,{method:'POST'});BUSY.delete(st.dataset.stop);load()}
+ if(ad)showAdd();
+});
+function modal(t,b){$('mt').textContent=t;$('mbody').innerHTML=b;$('modal').classList.add('on')}
+async function showLog(s){modal('logs/'+s+'.log','loading...');
+ $('mbody').textContent=await (await fetch('/api/logs/'+s)).text()}
+function showAdd(){modal('how to add a tool',
+`<b>Option 1 - one command</b>
+<code>python add_tool.py "My Tool" --from C:/path/my_tool.py --desc "What it does" --icon 🧰 --tag UTIL</code>
+
+<b>Option 2 - manual</b>
+1. create folder <code>tools/my_tool/</code>
+2. put your .py file inside (needs <code>app = Flask(__name__)</code>)
+3. add <code>tools/my_tool/tool.json</code>:
+<code>{ "name": "My Tool", "description": "...", "icon": "🧰",
+  "tag": "UTIL", "type": "flask", "entry": "my_tool.py", "port": 5110 }</code>
+
+<b>Streamlit tool?</b> set <code>"type": "streamlit"</code>.
+Refresh this page - no restart needed.`)}
+$('mx').onclick=()=>$('modal').classList.remove('on');
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('on')};
+
+/* ---------- keys ---------- */
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){$('modal').classList.remove('on');$('q').blur();return}
+ if(document.activeElement===$('q'))return;
+ if(e.key==='/'){e.preventDefault();$('q').focus();return}
+ if(/^[1-9]$/.test(e.key)&&TOOLS[e.key-1])location.href='/launch/'+TOOLS[e.key-1].slug;
+});
+$('q').oninput=render;
+
+load().then(()=>boot(TOOLS.length));
+setInterval(load,4000);
+</script>
+</body>
+</html>

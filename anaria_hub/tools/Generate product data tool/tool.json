@@ -1,0 +1,9 @@
+{
+  "name": "Product Generator",
+  "description": "Read SKUs from a catalogue (PDF / image) and match them with the website or sheet.",
+  "icon": "🔍",
+  "tag": "PDG",
+  "type": "streamlit",
+  "entry": "app.py",
+  "port": 5104
+}

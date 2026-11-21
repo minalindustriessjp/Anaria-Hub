@@ -1,0 +1,9 @@
+{
+  "name": "Excel Matcher",
+  "description": "Compare SKU columns across Excel and CSV files, then export matched and unmatched records.",
+  "icon": "📊",
+  "tag": "EXCEL",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5108
+}

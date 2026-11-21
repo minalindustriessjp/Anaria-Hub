@@ -1,0 +1,39 @@
+[runner] app.py -> http://127.0.0.1:5106
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5106
+Press CTRL+C to quit
+127.0.0.1 - - [14/Nov/2026 11:05:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:18] "POST /api/collections HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:39] "POST /api/translate_titles HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:43] "POST /api/export HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:44] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:45] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:46] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:48] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:49] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:50] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:51] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:52] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:54] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:55] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:05:56] "GET /api/status/81774f172bc04738b31c00ca73a31a44 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:08:05] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -
+127.0.0.1 - - [14/Nov/2026 11:09:17] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:38] "POST /api/collections HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:51] "POST /api/export HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:52] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:53] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:55] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:56] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:57] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:58] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:59] "POST /api/translate_titles HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:09:59] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:10:01] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:10:02] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:10:03] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:10:04] "GET /api/status/38bc72a76ea745a9ae4aa4cc66ac2957 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Nov/2026 11:12:06] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 -

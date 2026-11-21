@@ -1,0 +1,15 @@
+flask>=3.0
+pillow
+requests
+beautifulsoup4
+deep-translator
+openpyxl
+streamlit
+pandas
+xlrd
+
+
+# Apne Compare / Matcher tools ke extra packages yahan add karo, e.g.:
+# pandas
+# pytesseract
+# pdf2image
