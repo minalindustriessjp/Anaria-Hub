@@ -1,0 +1,9 @@
+{
+  "name": "JSON to Excel Converter",
+  "description": "Convert JSON and JSONL files into structured Excel worksheets with nested data flattening and previews.",
+  "icon": "📊",
+  "tag": "CONVERSION",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5110
+}

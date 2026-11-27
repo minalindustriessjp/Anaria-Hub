@@ -1,0 +1,18 @@
+[runner] app.py -> http://127.0.0.1:5110
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5110
+Press CTRL+C to quit
+127.0.0.1 - - [21/Nov/2026 17:01:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:01:14] "GET /__hub/theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:01:34] "POST /inspect HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:01:36] "POST /load HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:07:12] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:07:12] "GET /__hub/theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:07:37] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:07:37] "GET /__hub/theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:07:45] "POST /inspect HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:07:47] "POST /load HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:11:48] "POST /preview HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 17:12:05] "POST /split HTTP/1.1" 409 -

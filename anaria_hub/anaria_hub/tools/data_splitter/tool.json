@@ -1,0 +1,9 @@
+{
+  "name": "Data Splitter",
+  "description": "Split Excel or CSV data into rule-based sheets or by unique column values.",
+  "icon": "✂️",
+  "tag": "PREPROCESSING",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5102
+}

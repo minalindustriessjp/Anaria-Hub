@@ -1,0 +1,33 @@
+/* Shared Anaria Hub theme for tool pages. */
+:root{--bg:#030705;--panel:#07120d;--line:#12402c;--g:#00ff9c;--g2:#00b36e;--dim:#4c7a66;--txt:#d6ffe9;--red:#ff4d6d;--amb:#ffb020}
+*{box-sizing:border-box}
+html,body{background:var(--bg)!important;color:var(--txt)!important;font:14px/1.6 "Cascadia Mono",Consolas,"Courier New",monospace!important}
+body{min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+a{color:var(--g2)}
+h1,h2,h3{color:var(--g)}
+button,input,select,textarea{font:inherit}
+input[type=text],input[type=number],input[type=password],select,textarea{background:#04100a!important;color:var(--g)!important;border:1px solid var(--line)!important}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--g)}
+button,.hx-btn{background:transparent!important;color:var(--g)!important;border:1px solid var(--g2)!important;border-radius:0!important;cursor:pointer}
+button:hover:not(:disabled),.hx-btn:hover{background:var(--g)!important;color:#031008!important;box-shadow:0 0 14px rgba(0,255,156,.35)}
+button:disabled,.hx-btn:disabled{opacity:.45;cursor:not-allowed}
+table{color:var(--txt)}
+th{background:#07120d!important;color:var(--g)!important}
+td,th{border-color:var(--line)!important}
+.card,.hx-card{background:rgba(7,18,13,.92)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;color:var(--txt)!important}
+.card:hover,.hx-card:hover{border-color:var(--g2)!important}
+.list,.item{background:#050f0a!important;border-color:var(--line)!important;color:var(--txt)!important}
+.err,.hx-err{color:var(--red)!important}
+.hx-wrap{max-width:1000px;margin:0 auto;padding:64px 20px 40px}
+.hx-title{font-size:clamp(24px,4vw,38px);color:var(--g);text-shadow:0 0 16px rgba(0,255,156,.5);margin:0 0 4px}
+.hx-sub{color:var(--dim);margin:0 0 22px}
+.hx-card{padding:18px;margin-bottom:16px}
+.hx-btn,button.hx-btn{padding:9px 16px}
+.hx-in,input.hx-in,select.hx-in{width:100%;padding:9px 10px;outline:0;caret-color:var(--g)}
+.hx-in:focus{border-color:var(--g)!important;box-shadow:0 0 12px rgba(0,255,156,.25)}
+.hx-bar{height:8px;background:#0a1f16;border:1px solid var(--line);overflow:hidden}
+.hx-bar>div{height:100%;width:0;background:var(--g);box-shadow:0 0 10px var(--g);transition:width .3s}
+.hx-ok{color:var(--g)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

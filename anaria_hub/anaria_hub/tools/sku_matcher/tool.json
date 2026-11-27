@@ -1,0 +1,9 @@
+{
+  "name": "SKU Matcher (OCR)",
+  "description": "Read SKUs from a catalogue (PDF / image) and match them with the website or sheet.",
+  "icon": "🔍",
+  "tag": "OCR",
+  "type": "streamlit",
+  "entry": "sku_matcher.py",
+  "port": 5105
+}

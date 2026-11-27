@@ -1,0 +1,13 @@
+[runner] sku_renamer_web.py -> http://127.0.0.1:5106
+ * Serving Flask app 'renamer_wrapper'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5106
+Press CTRL+C to quit
+127.0.0.1 - - [20/Nov/2026 11:37:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Nov/2026 11:37:50] "GET /__hub/theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [20/Nov/2026 11:37:50] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [20/Nov/2026 11:38:26] "POST /browse HTTP/1.1" 200 -
+127.0.0.1 - - [20/Nov/2026 11:38:33] "POST /run HTTP/1.1" 200 -
+127.0.0.1 - - [20/Nov/2026 11:38:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Nov/2026 11:38:39] "GET /__hub/theme.css HTTP/1.1" 200 -

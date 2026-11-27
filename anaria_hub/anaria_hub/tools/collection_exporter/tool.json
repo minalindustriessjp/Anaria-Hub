@@ -1,0 +1,9 @@
+{
+  "name": "Product Detector / Collection Exporter",
+  "description": "Enter a Shopify store URL, pick collections, export all products with images and variants to Excel.",
+  "icon": "🛰️",
+  "tag": "SCRAPER",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5102
+}

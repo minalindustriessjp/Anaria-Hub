@@ -1,0 +1,9 @@
+{
+  "name": "WebP Converter",
+  "description": "Convert a folder of WebP images to JPG or PNG and download one ZIP.",
+  "icon": "🖼️",
+  "tag": "IMAGES",
+  "type": "flask",
+  "entry": "webp_converter_web.py",
+  "port": 5107
+}

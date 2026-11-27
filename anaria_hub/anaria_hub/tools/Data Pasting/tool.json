@@ -1,0 +1,9 @@
+{
+  "name": "Data Pasting in Excel to Excel",
+  "description": "Extract, organize, and transfer data from one Excel sheet to another while maintaining accurate formatting and matching records.",
+  "icon": "📊",
+  "tag": "EXCEL",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5108
+}

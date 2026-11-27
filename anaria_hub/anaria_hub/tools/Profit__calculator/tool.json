@@ -1,0 +1,9 @@
+{
+  "name": "Profit Calculator",
+  "description": "Calculate profit margins and financial metrics for your business.",
+  "icon": "�",
+  "tag": "FINANCE",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5110
+}

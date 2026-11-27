@@ -1,0 +1,9 @@
+{
+  "name": "Shopify Product Details Capture",
+  "description": "Capture Shopify product details, variants and optional metafields, then export CSV, Excel or JSON.",
+  "icon": "🛍️",
+  "tag": "SCRAPER",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5103
+}

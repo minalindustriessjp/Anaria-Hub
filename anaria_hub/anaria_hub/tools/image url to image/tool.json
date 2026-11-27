@@ -1,0 +1,9 @@
+{
+  "name": "Image URL to Image",
+  "description": "Preview product images from a SKU sheet and export Excel with images or CSV with image formulas.",
+  "icon": "🖼️",
+  "tag": "IMAGES",
+  "type": "flask",
+  "entry": "app.py",
+  "port": 5109
+}
